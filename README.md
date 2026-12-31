@@ -19,6 +19,16 @@ Create puzzles that use real Home Assistant sensors as clues and trigger lights 
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-escape-game&category=integration)
 
+## Features
+
+- Sensor-backed `EscapeEngine` evaluating puzzle target states
+- `escape_game.solve_puzzle` and `escape_game.reset_game` services with unload cleanup
+- Solved puzzles count and game status (`ready` / `in_progress` / `escaped`) sensors
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 

@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Escape Game",
+        "data": {
+          "scenario_name": "Nom du scénario"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Énigmes résolues"
+      },
+      "game_status": {
+        "name": "État du jeu"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Escape Game",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "escape_game.zip",
+  "homeassistant": "2025.8.0"
+}

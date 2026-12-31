@@ -1,0 +1,8 @@
+{
+  "entity": {
+    "sensor": {
+      "solved_count": { "default": "mdi:puzzle-check" },
+      "game_status": { "default": "mdi:key-variant" }
+    }
+  }
+}

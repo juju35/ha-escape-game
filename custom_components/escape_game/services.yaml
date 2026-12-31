@@ -1,0 +1,12 @@
+solve_puzzle:
+  name: Solve puzzle
+  description: Mark an escape game puzzle as solved and update progress sensors.
+  fields:
+    puzzle_id:
+      name: Puzzle ID
+      required: true
+      selector:
+        text:
+reset_game:
+  name: Reset game
+  description: Reset all solved puzzles to start a new session.

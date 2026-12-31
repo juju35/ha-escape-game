@@ -18,14 +18,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {"engine": engine, "entities": []}
 
     async def handle_solve(call: ServiceCall) -> None:
-        engine.mark_solved(call.data["puzzle_id"])
-        for ent in hass.data[DOMAIN][entry.entry_id]["entities"]:
-            ent.async_write_ha_state()
+        for data in list(hass.data.get(DOMAIN, {}).values()):
+            data["engine"].mark_solved(call.data["puzzle_id"])
+            for ent in data["entities"]:
+                ent.async_write_ha_state()
 
     async def handle_reset(_call: ServiceCall) -> None:
-        engine.reset()
-        for ent in hass.data[DOMAIN][entry.entry_id]["entities"]:
-            ent.async_write_ha_state()
+        for data in list(hass.data.get(DOMAIN, {}).values()):
+            data["engine"].reset()
+            for ent in data["entities"]:
+                ent.async_write_ha_state()
 
     if not hass.services.has_service(DOMAIN, SERVICE_SOLVE_PUZZLE):
         hass.services.async_register(
@@ -44,5 +46,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
-        hass.data[DOMAIN].pop(entry.entry_id, None)
+        hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
+        if not hass.data.get(DOMAIN):
+            hass.services.async_remove(DOMAIN, SERVICE_SOLVE_PUZZLE)
+            hass.services.async_remove(DOMAIN, SERVICE_RESET_GAME)
     return unloaded

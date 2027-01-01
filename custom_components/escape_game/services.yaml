@@ -1,0 +1,16 @@
+solve_puzzle:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: escape_game
+    puzzle:
+      required: true
+      selector:
+        text:
+reset_game:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: escape_game

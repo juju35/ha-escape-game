@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Escape game",
+        "data": {
+          "scenario_name": "Nome del gioco"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Già configurato"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Aggiungi un enigma",
+          "remove": "Rimuovi enigmi"
+        }
+      },
+      "add": {
+        "title": "Aggiungi un enigma",
+        "data": {
+          "name": "Enigma",
+          "entity_id": "Entità",
+          "target_state": "Stato che lo risolve"
+        }
+      },
+      "remove": {
+        "title": "Rimuovi enigmi",
+        "data": {
+          "puzzles": "Enigmi"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Esiste già un enigma con questo nome."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Enigmi risolti"
+      },
+      "total_puzzles": {
+        "name": "Enigmi"
+      },
+      "game_status": {
+        "name": "Stato del gioco",
+        "state": {
+          "ready": "Pronto",
+          "in_progress": "In corso",
+          "escaped": "Evasi"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Ce ne sono più di uno: indica quale."
+    },
+    "unknown_puzzle": {
+      "message": "Questo gioco non ha l'enigma «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Risolvi un enigma",
+      "description": "Segna un enigma del gioco come risolto.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gioco",
+          "description": "Necessario se ce ne sono più di uno."
+        },
+        "puzzle": {
+          "name": "Enigma",
+          "description": "Il suo nome nelle opzioni del gioco."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Ricomincia",
+      "description": "Rimette tutti gli enigmi del gioco da risolvere.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gioco",
+          "description": "Necessario se ce ne sono più di uno."
+        }
+      }
+    }
+  }
+}

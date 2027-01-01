@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 - 2026-12-31
+
+### Features
+- **3 sensors**: solved puzzles, puzzles, game status.
+- **A puzzle is an entity and a state**: a drawer opened, a code typed, a book lifted.
+- **Solved once, solved for good**: closing the drawer again does not undo it.
+- **The game survives a restart** of Home Assistant.
+- **Several games**, each with its own puzzles.
+- Everything stays in your home.
+- Setup from the interface, diagnostics without personal data, 22 languages.

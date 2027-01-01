@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Escape game",
+        "data": {
+          "scenario_name": "Spillets navn"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Allerede konfigureret"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Tilføj en gåde",
+          "remove": "Fjern gåder"
+        }
+      },
+      "add": {
+        "title": "Tilføj en gåde",
+        "data": {
+          "name": "Gåde",
+          "entity_id": "Entitet",
+          "target_state": "Tilstand, der løser den"
+        }
+      },
+      "remove": {
+        "title": "Fjern gåder",
+        "data": {
+          "puzzles": "Gåder"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Der findes allerede en gåde med dette navn."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Løste gåder"
+      },
+      "total_puzzles": {
+        "name": "Gåder"
+      },
+      "game_status": {
+        "name": "Spillets status",
+        "state": {
+          "ready": "Klar",
+          "in_progress": "I gang",
+          "escaped": "Undsluppet"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Der er flere: angiv hvilken."
+    },
+    "unknown_puzzle": {
+      "message": "Spillet har ingen gåde »{puzzle}«."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Løs en gåde",
+      "description": "Markerer en gåde i spillet som løst.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spil",
+          "description": "Kræves, hvis der er flere."
+        },
+        "puzzle": {
+          "name": "Gåde",
+          "description": "Dens navn i spillets indstillinger."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Start forfra",
+      "description": "Gør alle spillets gåder uløste igen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spil",
+          "description": "Kræves, hvis der er flere."
+        }
+      }
+    }
+  }
+}

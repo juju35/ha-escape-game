@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Jogo de fuga",
+        "data": {
+          "scenario_name": "Nome do jogo"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Já configurado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Adicionar um enigma",
+          "remove": "Remover enigmas"
+        }
+      },
+      "add": {
+        "title": "Adicionar um enigma",
+        "data": {
+          "name": "Enigma",
+          "entity_id": "Entidade",
+          "target_state": "Estado que o resolve"
+        }
+      },
+      "remove": {
+        "title": "Remover enigmas",
+        "data": {
+          "puzzles": "Enigmas"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Já existe um enigma com este nome."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Enigmas resolvidos"
+      },
+      "total_puzzles": {
+        "name": "Enigmas"
+      },
+      "game_status": {
+        "name": "Estado do jogo",
+        "state": {
+          "ready": "Pronto",
+          "in_progress": "Em curso",
+          "escaped": "Fuga conseguida"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Há vários: indique qual."
+    },
+    "unknown_puzzle": {
+      "message": "Este jogo não tem o enigma «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Resolver um enigma",
+      "description": "Marca um enigma do jogo como resolvido.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jogo",
+          "description": "Necessário se houver vários."
+        },
+        "puzzle": {
+          "name": "Enigma",
+          "description": "O nome nas opções do jogo."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Recomeçar",
+      "description": "Põe todos os enigmas do jogo por resolver.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jogo",
+          "description": "Necessário se houver vários."
+        }
+      }
+    }
+  }
+}

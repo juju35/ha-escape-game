@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Escape game",
+        "data": {
+          "scenario_name": "Nom du jeu"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Ajouter une énigme",
+          "remove": "Retirer des énigmes"
+        }
+      },
+      "add": {
+        "title": "Ajouter une énigme",
+        "data": {
+          "name": "Énigme",
+          "entity_id": "Entité",
+          "target_state": "État qui la résout"
+        }
+      },
+      "remove": {
+        "title": "Retirer des énigmes",
+        "data": {
+          "puzzles": "Énigmes"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Une énigme porte déjà ce nom."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Énigmes résolues"
+      },
+      "total_puzzles": {
+        "name": "Énigmes"
+      },
+      "game_status": {
+        "name": "État du jeu",
+        "state": {
+          "ready": "Prêt",
+          "in_progress": "En cours",
+          "escaped": "Évadés"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Il y en a plusieurs : précisez lequel."
+    },
+    "unknown_puzzle": {
+      "message": "Ce jeu n'a pas d'énigme « {puzzle} »."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Résoudre une énigme",
+      "description": "Marque une énigme du jeu comme résolue.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jeu",
+          "description": "Nécessaire s'il y en a plusieurs."
+        },
+        "puzzle": {
+          "name": "Énigme",
+          "description": "Son nom dans les options du jeu."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Recommencer",
+      "description": "Remet toutes les énigmes du jeu à résoudre.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jeu",
+          "description": "Nécessaire s'il y en a plusieurs."
+        }
+      }
+    }
+  }
+}

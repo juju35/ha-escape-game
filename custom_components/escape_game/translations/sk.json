@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Úniková hra",
+        "data": {
+          "scenario_name": "Názov hry"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Už je nakonfigurované"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Pridať hádanku",
+          "remove": "Odstrániť hádanky"
+        }
+      },
+      "add": {
+        "title": "Pridať hádanku",
+        "data": {
+          "name": "Hádanka",
+          "entity_id": "Entita",
+          "target_state": "Stav, ktorý ju vyrieši"
+        }
+      },
+      "remove": {
+        "title": "Odstrániť hádanky",
+        "data": {
+          "puzzles": "Hádanky"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Hádanka s týmto názvom už existuje."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Vyriešené hádanky"
+      },
+      "total_puzzles": {
+        "name": "Hádanky"
+      },
+      "game_status": {
+        "name": "Stav hry",
+        "state": {
+          "ready": "Pripravené",
+          "in_progress": "Prebieha",
+          "escaped": "Unikli"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Je ich viac: uveďte ktorý."
+    },
+    "unknown_puzzle": {
+      "message": "Hra nemá hádanku „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Vyriešiť hádanku",
+      "description": "Označí hádanku hry ako vyriešenú.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hra",
+          "description": "Potrebné, ak ich je viac."
+        },
+        "puzzle": {
+          "name": "Hádanka",
+          "description": "Jej názov v nastaveniach hry."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Začať znova",
+      "description": "Všetky hádanky hry budú znova nevyriešené.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hra",
+          "description": "Potrebné, ak ich je viac."
+        }
+      }
+    }
+  }
+}

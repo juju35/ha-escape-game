@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Szabadulós játék",
+        "data": {
+          "scenario_name": "A játék neve"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Már be van állítva"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Rejtvény hozzáadása",
+          "remove": "Rejtvények eltávolítása"
+        }
+      },
+      "add": {
+        "title": "Rejtvény hozzáadása",
+        "data": {
+          "name": "Rejtvény",
+          "entity_id": "Entitás",
+          "target_state": "Állapot, amely megoldja"
+        }
+      },
+      "remove": {
+        "title": "Rejtvények eltávolítása",
+        "data": {
+          "puzzles": "Rejtvények"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Már van ilyen nevű rejtvény."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Megoldott rejtvények"
+      },
+      "total_puzzles": {
+        "name": "Rejtvények"
+      },
+      "game_status": {
+        "name": "Játék állapota",
+        "state": {
+          "ready": "Kész",
+          "in_progress": "Folyamatban",
+          "escaped": "Kiszabadultak"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Több van: adja meg, melyik."
+    },
+    "unknown_puzzle": {
+      "message": "A játékban nincs „{puzzle}” rejtvény."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Rejtvény megoldása",
+      "description": "Megoldottnak jelöli a játék egy rejtvényét.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Játék",
+          "description": "Akkor kell, ha több van."
+        },
+        "puzzle": {
+          "name": "Rejtvény",
+          "description": "A neve a játék beállításaiban."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Újrakezdés",
+      "description": "A játék összes rejtvénye újra megoldatlan lesz.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Játék",
+          "description": "Akkor kell, ha több van."
+        }
+      }
+    }
+  }
+}

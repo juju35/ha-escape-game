@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Квест",
+        "data": {
+          "scenario_name": "Название игры"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Уже настроено"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Добавить загадку",
+          "remove": "Удалить загадки"
+        }
+      },
+      "add": {
+        "title": "Добавить загадку",
+        "data": {
+          "name": "Загадка",
+          "entity_id": "Объект",
+          "target_state": "Состояние, которое её решает"
+        }
+      },
+      "remove": {
+        "title": "Удалить загадки",
+        "data": {
+          "puzzles": "Загадки"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Загадка с таким названием уже есть."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Решённые загадки"
+      },
+      "total_puzzles": {
+        "name": "Загадки"
+      },
+      "game_status": {
+        "name": "Состояние игры",
+        "state": {
+          "ready": "Готово",
+          "in_progress": "Идёт",
+          "escaped": "Выбрались"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Их несколько: укажите, какой."
+    },
+    "unknown_puzzle": {
+      "message": "В этой игре нет загадки «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Решить загадку",
+      "description": "Отмечает загадку игры как решённую.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Нужно, если их несколько."
+        },
+        "puzzle": {
+          "name": "Загадка",
+          "description": "Её название в настройках игры."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Начать заново",
+      "description": "Делает все загадки игры нерешёнными.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Нужно, если их несколько."
+        }
+      }
+    }
+  }
+}

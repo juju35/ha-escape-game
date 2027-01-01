@@ -1,0 +1,17 @@
+{
+  "domain": "escape_game",
+  "name": "Escape Game",
+  "categories": [
+    "media_entertainment.gaming"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/juju35/ha-escape-game",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/juju35/ha-escape-game/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

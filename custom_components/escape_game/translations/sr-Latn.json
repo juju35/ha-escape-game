@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Igra bekstva",
+        "data": {
+          "scenario_name": "Naziv igre"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Već je podešeno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj zagonetku",
+          "remove": "Ukloni zagonetke"
+        }
+      },
+      "add": {
+        "title": "Dodaj zagonetku",
+        "data": {
+          "name": "Zagonetka",
+          "entity_id": "Entitet",
+          "target_state": "Stanje koje je rešava"
+        }
+      },
+      "remove": {
+        "title": "Ukloni zagonetke",
+        "data": {
+          "puzzles": "Zagonetke"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Već postoji zagonetka sa ovim imenom."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solved_count": {
+        "name": "Rešene zagonetke"
+      },
+      "total_puzzles": {
+        "name": "Zagonetke"
+      },
+      "game_status": {
+        "name": "Stanje igre",
+        "state": {
+          "ready": "Spremno",
+          "in_progress": "U toku",
+          "escaped": "Pobegli"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Ima ih više: navedite koji."
+    },
+    "unknown_puzzle": {
+      "message": "Ova igra nema zagonetku „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Reši zagonetku",
+      "description": "Označava zagonetku igre kao rešenu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Igra",
+          "description": "Potrebno ako ih ima više."
+        },
+        "puzzle": {
+          "name": "Zagonetka",
+          "description": "Njeno ime u opcijama igre."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Počni ponovo",
+      "description": "Vraća sve zagonetke igre na nerešene.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Igra",
+          "description": "Potrebno ako ih ima više."
+        }
+      }
+    }
+  }
+}

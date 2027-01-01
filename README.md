@@ -15,19 +15,23 @@
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-escape-game">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Create puzzles that use real Home Assistant sensors as clues and trigger lights or sounds when solved.
+Escape games at home with Home Assistant: real sensors solve the puzzles, and your automations give the rewards.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-escape-game&category=integration)
 
 ## Features
 
-- Sensor-backed `EscapeEngine` evaluating puzzle target states
-- `escape_game.solve_puzzle` and `escape_game.reset_game` services with unload cleanup
-- Solved puzzles count and game status (`ready` / `in_progress` / `escaped`) sensors
+- **A puzzle is an entity and a state**: a drawer opened, a code typed, a book lifted
+- **Solved once, solved for good**: closing the drawer again does not undo it
+- **The game survives a restart** of Home Assistant
+- **Several games**, each with its own puzzles
+- Everything stays in your home
+- 22 languages, diagnostics without personal data
 
 ## Prerequisites
 
 - Home Assistant 2025.8.0 or newer
+- Entities to solve the puzzles: a contact sensor, a button, a text or number helper…
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -56,9 +60,46 @@ Or manually:
 
 ## Configuration
 
-Add the integration via **Settings → Devices & Services → Add integration → Escape Game**.
+Go to **Settings → Devices & services → Add integration** and search for **Escape Game**.
+
+Give a name to the game, then open its options (**Configure**) to add puzzles: a name, an entity and the state that solves it. Until then the game has no puzzle.
+
+### Sensors
+
+| Sensor | Description |
+|---|---|
+| Solved puzzles | Number of puzzles solved |
+| Puzzles | Number of puzzles of the game |
+| Game status | `ready`, `in_progress` or `escaped` |
+
+### Actions
+
+| Action | Field | Required | Description |
+|---|---|---|---|
+| `escape_game.solve_puzzle` | `puzzle` | yes | Name of the puzzle, in upper or lower case |
+| | `config_entry_id` | with several games | The game |
+| `escape_game.reset_game` | `config_entry_id` | with several games | The game to start again |
+
+Lights and sounds are the work of your automations:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.attic_game_status
+    to: escaped
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.attic
+    data:
+      effect: rainbow
+```
 
 ## How it works
+
+A puzzle is solved when its entity changes to the state expected. An entity already in that state when the game starts does not count: it has to leave it and come back.
+
+The diagnostics hold the number of puzzles, not their solutions.
 
 To debug:
 
@@ -72,9 +113,13 @@ logger:
 ## Development
 
 ```bash
+pip install -r requirements_test.txt
 uvx ruff check .
-uv run --with pytest pytest
+uvx ruff format --check .
+pytest
 ```
+
+The CI runs the tests on the latest Home Assistant and on 2025.8.0, the oldest supported.
 
 ### Releasing
 

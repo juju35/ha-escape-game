@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Escape game",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Spelets namn"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Lägg till en gåta",
+          "remove": "Ta bort gåtor"
+        }
+      },
+      "add": {
+        "title": "Lägg till en gåta",
+        "data": {
+          "name": "Gåta",
+          "entity_id": "Entitet",
+          "target_state": "Tillstånd som löser den"
+        }
+      },
+      "remove": {
+        "title": "Ta bort gåtor",
+        "data": {
+          "puzzles": "Gåtor"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Det finns redan en gåta med det namnet."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Lösta gåtor"
+      },
+      "total_puzzles": {
+        "name": "Gåtor"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Spelstatus",
+        "state": {
+          "ready": "Redo",
+          "in_progress": "Pågår",
+          "escaped": "Ute"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Det finns flera: ange vilken."
+    },
+    "unknown_puzzle": {
+      "message": "Spelet har ingen gåta ”{puzzle}”."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Lös en gåta",
+      "description": "Markerar en gåta i spelet som löst.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spel",
+          "description": "Behövs om det finns flera."
+        },
+        "puzzle": {
+          "name": "Gåta",
+          "description": "Dess namn i spelets inställningar."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Börja om",
+      "description": "Gör alla gåtor i spelet olösta igen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spel",
+          "description": "Behövs om det finns flera."
+        }
       }
     }
   }

@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Escape room",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Nazwa gry"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Już skonfigurowano"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj zagadkę",
+          "remove": "Usuń zagadki"
+        }
+      },
+      "add": {
+        "title": "Dodaj zagadkę",
+        "data": {
+          "name": "Zagadka",
+          "entity_id": "Encja",
+          "target_state": "Stan, który ją rozwiązuje"
+        }
+      },
+      "remove": {
+        "title": "Usuń zagadki",
+        "data": {
+          "puzzles": "Zagadki"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Istnieje już zagadka o tej nazwie."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Rozwiązane zagadki"
+      },
+      "total_puzzles": {
+        "name": "Zagadki"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Stan gry",
+        "state": {
+          "ready": "Gotowa",
+          "in_progress": "W toku",
+          "escaped": "Ucieczka udana"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Jest ich kilka: wskaż który."
+    },
+    "unknown_puzzle": {
+      "message": "Ta gra nie ma zagadki „{puzzle}”."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Rozwiąż zagadkę",
+      "description": "Oznacza zagadkę gry jako rozwiązaną.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gra",
+          "description": "Wymagane, gdy jest ich kilka."
+        },
+        "puzzle": {
+          "name": "Zagadka",
+          "description": "Nazwa w opcjach gry."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Zacznij od nowa",
+      "description": "Oznacza wszystkie zagadki gry jako nierozwiązane.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Gra",
+          "description": "Wymagane, gdy jest ich kilka."
+        }
       }
     }
   }

@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Квест",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Назва гри"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Вже налаштовано"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Додати загадку",
+          "remove": "Вилучити загадки"
+        }
+      },
+      "add": {
+        "title": "Додати загадку",
+        "data": {
+          "name": "Загадка",
+          "entity_id": "Сутність",
+          "target_state": "Стан, який її розв'язує"
+        }
+      },
+      "remove": {
+        "title": "Вилучити загадки",
+        "data": {
+          "puzzles": "Загадки"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Загадка з такою назвою вже є."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Розв'язані загадки"
+      },
+      "total_puzzles": {
+        "name": "Загадки"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Стан гри",
+        "state": {
+          "ready": "Готово",
+          "in_progress": "Триває",
+          "escaped": "Вибралися"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Їх кілька: вкажіть, який."
+    },
+    "unknown_puzzle": {
+      "message": "У цій грі немає загадки «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Розв'язати загадку",
+      "description": "Позначає загадку гри як розв'язану.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Гра",
+          "description": "Потрібно, якщо їх кілька."
+        },
+        "puzzle": {
+          "name": "Загадка",
+          "description": "Її назва в налаштуваннях гри."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Почати знову",
+      "description": "Робить усі загадки гри нерозв'язаними.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Гра",
+          "description": "Потрібно, якщо їх кілька."
+        }
       }
     }
   }

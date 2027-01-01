@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Игра бекства",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Назив игре"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Већ је подешено"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Додај загонетку",
+          "remove": "Уклони загонетке"
+        }
+      },
+      "add": {
+        "title": "Додај загонетку",
+        "data": {
+          "name": "Загонетка",
+          "entity_id": "Ентитет",
+          "target_state": "Стање које је решава"
+        }
+      },
+      "remove": {
+        "title": "Уклони загонетке",
+        "data": {
+          "puzzles": "Загонетке"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Већ постоји загонетка са овим именом."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Решене загонетке"
+      },
+      "total_puzzles": {
+        "name": "Загонетке"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Стање игре",
+        "state": {
+          "ready": "Спремно",
+          "in_progress": "У току",
+          "escaped": "Побегли"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Има их више: наведите који."
+    },
+    "unknown_puzzle": {
+      "message": "Ова игра нема загонетку „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Реши загонетку",
+      "description": "Означава загонетку игре као решену.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Потребно ако их има више."
+        },
+        "puzzle": {
+          "name": "Загонетка",
+          "description": "Њено име у опцијама игре."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Почни поново",
+      "description": "Враћа све загонетке игре на нерешене.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Потребно ако их има више."
+        }
       }
     }
   }

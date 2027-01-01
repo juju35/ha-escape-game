@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Juego de escape",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Nombre del juego"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Ya está configurado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Añadir un enigma",
+          "remove": "Quitar enigmas"
+        }
+      },
+      "add": {
+        "title": "Añadir un enigma",
+        "data": {
+          "name": "Enigma",
+          "entity_id": "Entidad",
+          "target_state": "Estado que lo resuelve"
+        }
+      },
+      "remove": {
+        "title": "Quitar enigmas",
+        "data": {
+          "puzzles": "Enigmas"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Ya hay un enigma con este nombre."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Enigmas resueltos"
+      },
+      "total_puzzles": {
+        "name": "Enigmas"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Estado del juego",
+        "state": {
+          "ready": "Listo",
+          "in_progress": "En curso",
+          "escaped": "Escapados"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Hay varios: indica cuál."
+    },
+    "unknown_puzzle": {
+      "message": "Este juego no tiene el enigma «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Resolver un enigma",
+      "description": "Marca un enigma del juego como resuelto.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Juego",
+          "description": "Necesario si hay varios."
+        },
+        "puzzle": {
+          "name": "Enigma",
+          "description": "Su nombre en las opciones del juego."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Empezar de nuevo",
+      "description": "Deja todos los enigmas del juego sin resolver.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Juego",
+          "description": "Necesario si hay varios."
+        }
       }
     }
   }

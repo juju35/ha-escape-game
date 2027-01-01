@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Joc de evadare",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Numele jocului"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Adaugă o enigmă",
+          "remove": "Elimină enigme"
+        }
+      },
+      "add": {
+        "title": "Adaugă o enigmă",
+        "data": {
+          "name": "Enigmă",
+          "entity_id": "Entitate",
+          "target_state": "Starea care o rezolvă"
+        }
+      },
+      "remove": {
+        "title": "Elimină enigme",
+        "data": {
+          "puzzles": "Enigme"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Există deja o enigmă cu acest nume."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Enigme rezolvate"
+      },
+      "total_puzzles": {
+        "name": "Enigme"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Starea jocului",
+        "state": {
+          "ready": "Pregătit",
+          "in_progress": "În curs",
+          "escaped": "Evadați"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Sunt mai multe: precizați care."
+    },
+    "unknown_puzzle": {
+      "message": "Jocul nu are enigma „{puzzle}”."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Rezolvă o enigmă",
+      "description": "Marchează o enigmă a jocului ca rezolvată.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Joc",
+          "description": "Necesar dacă sunt mai multe."
+        },
+        "puzzle": {
+          "name": "Enigmă",
+          "description": "Numele ei din opțiunile jocului."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Ia-o de la capăt",
+      "description": "Readuce toate enigmele jocului la nerezolvate.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Joc",
+          "description": "Necesar dacă sunt mai multe."
+        }
       }
     }
   }

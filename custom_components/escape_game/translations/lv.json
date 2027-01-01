@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Izlaušanās spēle",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Spēles nosaukums"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Jau konfigurēts"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Pievienot mīklu",
+          "remove": "Noņemt mīklas"
+        }
+      },
+      "add": {
+        "title": "Pievienot mīklu",
+        "data": {
+          "name": "Mīkla",
+          "entity_id": "Entītija",
+          "target_state": "Stāvoklis, kas to atrisina"
+        }
+      },
+      "remove": {
+        "title": "Noņemt mīklas",
+        "data": {
+          "puzzles": "Mīklas"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Mīkla ar šādu nosaukumu jau ir."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Atrisinātās mīklas"
+      },
+      "total_puzzles": {
+        "name": "Mīklas"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Spēles stāvoklis",
+        "state": {
+          "ready": "Gatavs",
+          "in_progress": "Notiek",
+          "escaped": "Izkļuvuši"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Ir vairāki: norādiet, kurš."
+    },
+    "unknown_puzzle": {
+      "message": "Spēlē nav mīklas “{puzzle}”."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Atrisināt mīklu",
+      "description": "Atzīmē spēles mīklu kā atrisinātu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spēle",
+          "description": "Vajadzīgs, ja ir vairāki."
+        },
+        "puzzle": {
+          "name": "Mīkla",
+          "description": "Tās nosaukums spēles iestatījumos."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Sākt no jauna",
+      "description": "Visas spēles mīklas atkal ir neatrisinātas.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spēle",
+          "description": "Vajadzīgs, ja ir vairāki."
+        }
       }
     }
   }

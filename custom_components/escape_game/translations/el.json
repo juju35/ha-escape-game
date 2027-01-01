@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Παιχνίδι απόδρασης",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Όνομα παιχνιδιού"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Προσθήκη γρίφου",
+          "remove": "Αφαίρεση γρίφων"
+        }
+      },
+      "add": {
+        "title": "Προσθήκη γρίφου",
+        "data": {
+          "name": "Γρίφος",
+          "entity_id": "Οντότητα",
+          "target_state": "Κατάσταση που τον λύνει"
+        }
+      },
+      "remove": {
+        "title": "Αφαίρεση γρίφων",
+        "data": {
+          "puzzles": "Γρίφοι"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Υπάρχει ήδη γρίφος με αυτό το όνομα."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Λυμένοι γρίφοι"
+      },
+      "total_puzzles": {
+        "name": "Γρίφοι"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Κατάσταση παιχνιδιού",
+        "state": {
+          "ready": "Έτοιμο",
+          "in_progress": "Σε εξέλιξη",
+          "escaped": "Απέδρασαν"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Υπάρχουν περισσότερα: ορίστε ποιο."
+    },
+    "unknown_puzzle": {
+      "message": "Το παιχνίδι δεν έχει γρίφο «{puzzle}»."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Επίλυση γρίφου",
+      "description": "Σημειώνει έναν γρίφο ως λυμένο.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Παιχνίδι",
+          "description": "Απαιτείται αν υπάρχουν περισσότερα."
+        },
+        "puzzle": {
+          "name": "Γρίφος",
+          "description": "Το όνομά του στις ρυθμίσεις του παιχνιδιού."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Νέα αρχή",
+      "description": "Όλοι οι γρίφοι γίνονται ξανά άλυτοι.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Παιχνίδι",
+          "description": "Απαιτείται αν υπάρχουν περισσότερα."
+        }
       }
     }
   }

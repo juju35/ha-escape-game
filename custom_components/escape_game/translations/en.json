@@ -4,9 +4,39 @@
       "user": {
         "title": "Escape Game",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Name of the game"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Add a puzzle",
+          "remove": "Remove puzzles"
+        }
+      },
+      "add": {
+        "title": "Add a puzzle",
+        "data": {
+          "name": "Puzzle",
+          "entity_id": "Entity",
+          "target_state": "State that solves it"
+        }
+      },
+      "remove": {
+        "title": "Remove puzzles",
+        "data": {
+          "puzzles": "Puzzles"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "There is already a puzzle with this name."
     }
   },
   "entity": {
@@ -14,8 +44,50 @@
       "solved_count": {
         "name": "Solved puzzles"
       },
+      "total_puzzles": {
+        "name": "Puzzles"
+      },
       "game_status": {
-        "name": "Game status"
+        "name": "Game status",
+        "state": {
+          "ready": "Ready",
+          "in_progress": "In progress",
+          "escaped": "Escaped"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "There are several: say which one."
+    },
+    "unknown_puzzle": {
+      "message": "This game has no puzzle « {puzzle} »."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Solve a puzzle",
+      "description": "Marks a puzzle of the game as solved.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Game",
+          "description": "Needed when there are several."
+        },
+        "puzzle": {
+          "name": "Puzzle",
+          "description": "Its name in the options of the game."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Start again",
+      "description": "Makes every puzzle of the game unsolved again.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Game",
+          "description": "Needed when there are several."
+        }
       }
     }
   }

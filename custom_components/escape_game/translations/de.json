@@ -4,18 +4,90 @@
       "user": {
         "title": "Escape Game",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Name des Spiels"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Rätsel hinzufügen",
+          "remove": "Rätsel entfernen"
+        }
+      },
+      "add": {
+        "title": "Rätsel hinzufügen",
+        "data": {
+          "name": "Rätsel",
+          "entity_id": "Entität",
+          "target_state": "Zustand, der es löst"
+        }
+      },
+      "remove": {
+        "title": "Rätsel entfernen",
+        "data": {
+          "puzzles": "Rätsel"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Es gibt schon ein Rätsel mit diesem Namen."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Gelöste Rätsel"
+      },
+      "total_puzzles": {
+        "name": "Rätsel"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Spielstand",
+        "state": {
+          "ready": "Bereit",
+          "in_progress": "Läuft",
+          "escaped": "Entkommen"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Es gibt mehrere: Gib an, welches."
+    },
+    "unknown_puzzle": {
+      "message": "Dieses Spiel hat kein Rätsel „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Rätsel lösen",
+      "description": "Markiert ein Rätsel des Spiels als gelöst.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spiel",
+          "description": "Nötig, wenn es mehrere gibt."
+        },
+        "puzzle": {
+          "name": "Rätsel",
+          "description": "Sein Name in den Optionen des Spiels."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Neu beginnen",
+      "description": "Setzt alle Rätsel des Spiels auf ungelöst.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spiel",
+          "description": "Nötig, wenn es mehrere gibt."
+        }
       }
     }
   }

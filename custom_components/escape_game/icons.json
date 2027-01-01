@@ -1,8 +1,26 @@
 {
   "entity": {
     "sensor": {
-      "solved_count": { "default": "mdi:puzzle-check" },
-      "game_status": { "default": "mdi:key-variant" }
+      "solved_count": {
+        "default": "mdi:puzzle-check"
+      },
+      "total_puzzles": {
+        "default": "mdi:puzzle"
+      },
+      "game_status": {
+        "default": "mdi:key-variant",
+        "state": {
+          "escaped": "mdi:door-open"
+        }
+      }
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "service": "mdi:puzzle-check"
+    },
+    "reset_game": {
+      "service": "mdi:restart"
     }
   }
 }

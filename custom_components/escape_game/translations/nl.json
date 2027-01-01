@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Escaperoom",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Naam van het spel"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Raadsel toevoegen",
+          "remove": "Raadsels verwijderen"
+        }
+      },
+      "add": {
+        "title": "Raadsel toevoegen",
+        "data": {
+          "name": "Raadsel",
+          "entity_id": "Entiteit",
+          "target_state": "Status die het oplost"
+        }
+      },
+      "remove": {
+        "title": "Raadsels verwijderen",
+        "data": {
+          "puzzles": "Raadsels"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Er is al een raadsel met deze naam."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Opgeloste raadsels"
+      },
+      "total_puzzles": {
+        "name": "Raadsels"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Spelstatus",
+        "state": {
+          "ready": "Klaar",
+          "in_progress": "Bezig",
+          "escaped": "Ontsnapt"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Er zijn er meerdere: geef aan welke."
+    },
+    "unknown_puzzle": {
+      "message": "Dit spel heeft geen raadsel ‘{puzzle}’."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Raadsel oplossen",
+      "description": "Markeert een raadsel van het spel als opgelost.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spel",
+          "description": "Nodig als er meerdere zijn."
+        },
+        "puzzle": {
+          "name": "Raadsel",
+          "description": "De naam in de opties van het spel."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Opnieuw beginnen",
+      "description": "Zet alle raadsels van het spel op onopgelost.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Spel",
+          "description": "Nodig als er meerdere zijn."
+        }
       }
     }
   }

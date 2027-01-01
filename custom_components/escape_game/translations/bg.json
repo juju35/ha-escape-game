@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Игра на бягство",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Име на играта"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Вече е конфигурирано"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Добавяне на загадка",
+          "remove": "Премахване на загадки"
+        }
+      },
+      "add": {
+        "title": "Добавяне на загадка",
+        "data": {
+          "name": "Загадка",
+          "entity_id": "Обект",
+          "target_state": "Състояние, което я решава"
+        }
+      },
+      "remove": {
+        "title": "Премахване на загадки",
+        "data": {
+          "puzzles": "Загадки"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Вече има загадка с това име."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Решени загадки"
+      },
+      "total_puzzles": {
+        "name": "Загадки"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Състояние на играта",
+        "state": {
+          "ready": "Готова",
+          "in_progress": "В ход",
+          "escaped": "Избягали"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Има няколко: посочете кое."
+    },
+    "unknown_puzzle": {
+      "message": "Играта няма загадка „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Решаване на загадка",
+      "description": "Отбелязва загадка от играта като решена.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Необходимо, ако има няколко."
+        },
+        "puzzle": {
+          "name": "Загадка",
+          "description": "Името ѝ в опциите на играта."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Започване отначало",
+      "description": "Връща всички загадки като нерешени.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Игра",
+          "description": "Необходимо, ако има няколко."
+        }
       }
     }
   }

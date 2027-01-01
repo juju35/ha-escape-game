@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Igra pobega",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Ime igre"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Že nastavljeno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj uganko",
+          "remove": "Odstrani uganke"
+        }
+      },
+      "add": {
+        "title": "Dodaj uganko",
+        "data": {
+          "name": "Uganka",
+          "entity_id": "Entiteta",
+          "target_state": "Stanje, ki jo reši"
+        }
+      },
+      "remove": {
+        "title": "Odstrani uganke",
+        "data": {
+          "puzzles": "Uganke"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Uganka s tem imenom že obstaja."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Rešene uganke"
+      },
+      "total_puzzles": {
+        "name": "Uganke"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Stanje igre",
+        "state": {
+          "ready": "Pripravljeno",
+          "in_progress": "V teku",
+          "escaped": "Pobegnili"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Več jih je: navedite katerega."
+    },
+    "unknown_puzzle": {
+      "message": "Igra nima uganke »{puzzle}«."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Reši uganko",
+      "description": "Označi uganko igre kot rešeno.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Igra",
+          "description": "Potrebno, če jih je več."
+        },
+        "puzzle": {
+          "name": "Uganka",
+          "description": "Njeno ime v nastavitvah igre."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Začni znova",
+      "description": "Vse uganke igre so znova nerešene.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Igra",
+          "description": "Potrebno, če jih je več."
+        }
       }
     }
   }

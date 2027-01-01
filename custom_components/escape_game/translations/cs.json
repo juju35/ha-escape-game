@@ -2,20 +2,92 @@
   "config": {
     "step": {
       "user": {
-        "title": "Escape Game",
+        "title": "Úniková hra",
         "data": {
-          "scenario_name": "Scenario name"
+          "scenario_name": "Název hry"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Již nakonfigurováno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Přidat hádanku",
+          "remove": "Odebrat hádanky"
+        }
+      },
+      "add": {
+        "title": "Přidat hádanku",
+        "data": {
+          "name": "Hádanka",
+          "entity_id": "Entita",
+          "target_state": "Stav, který ji vyřeší"
+        }
+      },
+      "remove": {
+        "title": "Odebrat hádanky",
+        "data": {
+          "puzzles": "Hádanky"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "Hádanka s tímto názvem už existuje."
     }
   },
   "entity": {
     "sensor": {
       "solved_count": {
-        "name": "Solved puzzles"
+        "name": "Vyřešené hádanky"
+      },
+      "total_puzzles": {
+        "name": "Hádanky"
       },
       "game_status": {
-        "name": "Game status"
+        "name": "Stav hry",
+        "state": {
+          "ready": "Připraveno",
+          "in_progress": "Probíhá",
+          "escaped": "Unikli"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Je jich více: uveďte který."
+    },
+    "unknown_puzzle": {
+      "message": "Hra nemá hádanku „{puzzle}“."
+    }
+  },
+  "services": {
+    "solve_puzzle": {
+      "name": "Vyřešit hádanku",
+      "description": "Označí hádanku hry jako vyřešenou.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hra",
+          "description": "Potřebné, pokud jich je více."
+        },
+        "puzzle": {
+          "name": "Hádanka",
+          "description": "Její název v nastavení hry."
+        }
+      }
+    },
+    "reset_game": {
+      "name": "Začít znovu",
+      "description": "Všechny hádanky hry budou znovu nevyřešené.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hra",
+          "description": "Potřebné, pokud jich je více."
+        }
       }
     }
   }

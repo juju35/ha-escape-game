@@ -109,3 +109,19 @@ async def test_diagnostics_do_not_give_the_solutions(hass) -> None:
     found = await async_get_config_entry_diagnostics(hass, await _setup(hass))
     assert found["total_puzzles"] == 2
     assert "4242" not in json.dumps(found)
+
+
+async def test_what_is_already_open_solves_nothing(hass) -> None:
+    """Neither its battery, nor its return after a restart."""
+    hass.states.async_set("binary_sensor.drawer", "on", {"battery": 90})
+    await _setup(hass)
+    hass.states.async_set("binary_sensor.drawer", "on", {"battery": 89})
+    await hass.async_block_till_done()
+    await _set(hass, "binary_sensor.drawer", "unavailable")
+    await _set(hass, "binary_sensor.drawer", "on")
+    assert _status(hass) == ("0", "ready")
+    # Closed while it was not seen, then opened.
+    await _set(hass, "binary_sensor.drawer", "off")
+    await _set(hass, "binary_sensor.drawer", "unavailable")
+    await _set(hass, "binary_sensor.drawer", "on")
+    assert _status(hass) == ("1", "in_progress")

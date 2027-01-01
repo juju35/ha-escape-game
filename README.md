@@ -97,7 +97,7 @@ actions:
 
 ## How it works
 
-A puzzle is solved when its entity changes to the state expected. An entity already in that state when the game starts does not count: it has to leave it and come back.
+A puzzle is solved when its entity changes to the state expected. An entity already in that state when the game starts does not count: it has to leave it and come back. A change of its battery, or its return after being unavailable, does not count either.
 
 The diagnostics hold the number of puzzles, not their solutions.
 

@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "escape_game"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.0.2"
 CONF_SCENARIO: Final = "scenario_name"
 CONF_PUZZLES: Final = "puzzles"
 CONF_TARGET: Final = "target_state"

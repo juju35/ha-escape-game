@@ -60,7 +60,7 @@ class EscapeGame:
             return False
         before = self._last.get(entity_id)
         self._last[entity_id] = state
-        return before not in (None, state)
+        return before is not None and before.casefold() != state.casefold()
 
     @callback
     def async_solve(self, name: str) -> bool:

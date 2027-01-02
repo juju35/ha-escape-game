@@ -125,3 +125,13 @@ async def test_what_is_already_open_solves_nothing(hass) -> None:
     await _set(hass, "binary_sensor.drawer", "unavailable")
     await _set(hass, "binary_sensor.drawer", "on")
     assert _status(hass) == ("1", "in_progress")
+
+
+async def test_case_only_change_does_not_solve_an_already_matching_puzzle(hass) -> None:
+    await _set(hass, "input_text.code", "Blue")
+    await _setup(hass, puzzles=[PUZZLES[1] | {"target_state": "blue"}])
+    await _set(hass, "input_text.code", "BLUE")
+    assert _status(hass) == ("0", "ready")
+    await _set(hass, "input_text.code", "red")
+    await _set(hass, "input_text.code", "BLUE")
+    assert _status(hass) == ("1", "escaped")

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- A puzzle is no longer solved by a change of case alone
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes
